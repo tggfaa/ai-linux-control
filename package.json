@@ -1,0 +1,55 @@
+{
+  "name": "ai-linux-operator",
+  "version": "1.0.0",
+  "description": "AI-powered Linux server operator",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "backend": "python3 src/backend/app.py",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder --mac --win",
+    "build:backend": "pyinstaller --onefile --name backend src/backend/app.py"
+  },
+  "build": {
+    "appId": "com.ailinuxoperator.app",
+    "productName": "AI Linux Operator",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/backend",
+        "to": "backend"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}
